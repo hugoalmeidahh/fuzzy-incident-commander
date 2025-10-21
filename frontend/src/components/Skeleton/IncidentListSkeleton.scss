@@ -1,0 +1,33 @@
+@use "../../styles/_global" as *;
+
+.incident-list-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__item {
+    background-color: $color-surface-1;
+    border: 1px solid $color-border-2;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+}
+

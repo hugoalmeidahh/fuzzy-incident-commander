@@ -1,0 +1,26 @@
+@use "../../../../styles/_global" as *;
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+}
+
+bds-input,
+bds-input-password,
+bds-button {
+  width: 100%;
+}
+

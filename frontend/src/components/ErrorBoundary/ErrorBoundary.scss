@@ -1,0 +1,83 @@
+@use "../../styles/_global" as *;
+
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: $color-surface-0;
+
+  &__card {
+    max-width: 600px;
+    width: 100%;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  &__icon {
+    font-size: 4rem;
+  }
+
+  &__title {
+    color: $color-error;
+  }
+
+  &__message {
+    color: $color-content-default;
+    line-height: 1.6;
+  }
+
+  &__details {
+    width: 100%;
+    text-align: left;
+    background-color: $color-surface-2;
+    border: 1px solid $color-border-2;
+    border-radius: 4px;
+    padding: 1rem;
+    margin-top: 1rem;
+
+    bds-typo {
+      margin-bottom: 0.5rem;
+      color: $color-content-default;
+    }
+  }
+
+  &__error-message,
+  &__error-stack {
+    background-color: $color-surface-3;
+    border: 1px solid $color-border-3;
+    border-radius: 4px;
+    padding: 0.75rem;
+    font-size: 12px;
+    color: $color-error;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0.5rem 0;
+  }
+
+  &__error-stack {
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__help {
+    color: $color-content-ghost;
+    margin-top: 1rem;
+  }
+}
+

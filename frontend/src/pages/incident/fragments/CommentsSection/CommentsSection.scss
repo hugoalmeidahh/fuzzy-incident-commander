@@ -1,0 +1,95 @@
+@use "../../../../styles/_global" as *;
+
+.comments-section {
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 3rem 2rem;
+    color: $color-content-ghost;
+
+    bds-icon {
+      opacity: 0.5;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 2rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        $color-primary 0%,
+        $color-border-2 100%
+      );
+    }
+  }
+
+  &__comment {
+    position: relative;
+    padding: 0;
+    margin-bottom: 2.5rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1.5rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: $color-primary;
+      border: 2px solid $color-surface-1;
+      z-index: 1;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__comment-content {
+    flex: 1;
+    padding: 1.25rem;
+    background-color: $color-surface-2;
+    border-radius: 8px;
+    line-height: 1.7;
+    min-height: 60px;
+    word-wrap: break-word;
+  }
+
+  &__comment-author {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 200px;
+    max-width: 200px;
+    padding-top: 1.25rem;
+
+    bds-icon {
+      flex-shrink: 0;
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+}
+

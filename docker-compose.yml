@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: incident_commander_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: incident_commander
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend-go/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - incident_commander_network
+
+  backend:
+    build:
+      context: ./backend-go
+      dockerfile: Dockerfile
+    container_name: incident_commander_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_NAME=incident_commander
+      - JWT_SECRET=my-super-secret-jwt-key-change-in-production-min-32-chars
+      - AES_KEY=12345678901234567890123456789012
+      - BASIC_AUTH_USER=admin
+      - BASIC_AUTH_PASSWORD=admin123
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend-go/migrations:/app/migrations
+    networks:
+      - incident_commander_network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: incident_commander_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - incident_commander_network
+
+volumes:
+  postgres_data:
+
+networks:
+  incident_commander_network:
+    driver: bridge
+

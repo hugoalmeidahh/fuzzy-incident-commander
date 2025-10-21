@@ -1,0 +1,55 @@
+@use "../../styles/_global" as *;
+
+.register-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: $color-surface-0;
+  padding: 2rem;
+
+  &__container {
+    background-color: $color-surface-1;
+    border: 1px solid $color-border-2;
+    border-radius: 8px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: $shadow-drop;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    bds-typo {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+
+  &__link {
+    color: $color-primary;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+  }
+}
+
+bds-input,
+bds-input-password,
+bds-button,
+bds-typo {
+  display: block;
+}
+

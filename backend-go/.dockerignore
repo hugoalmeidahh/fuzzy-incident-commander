@@ -1,0 +1,31 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+*.md
+docs/
+
+# IDE
+.vscode/
+.idea/
+
+# Test files
+*_test.go
+tests/
+
+# Scripts (except seed)
+scripts/run-migrations.sh
+scripts/run-migrations-docker.sh
+scripts/run-tests.sh
+scripts/setup.sh
+
+# Temporary files
+*.tmp
+*.log
+
+# Environment files
+.env
+.env.local
+env.local
+

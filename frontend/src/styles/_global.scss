@@ -1,0 +1,63 @@
+/* Re-exportando variáveis do blip-ds usando @forward */
+@forward "blip-ds/dist/collection/styles/_colors.scss";
+@forward "blip-ds/dist/collection/styles/_fonts.scss";
+
+/* Importando para criar variáveis de compatibilidade */
+@use "blip-ds/dist/collection/styles/_colors.scss" as colors;
+@use "blip-ds/dist/collection/styles/_fonts.scss" as fonts;
+
+/* Mapeamento de variáveis para compatibilidade */
+$color-neutral-100: colors.$color-content-bright;
+$color-neutral-300: colors.$color-content-default;
+$color-neutral-400: colors.$color-content-ghost;
+$color-neutral-500: colors.$color-content-disable;
+$color-neutral-700: colors.$color-border-2;
+$color-neutral-800: colors.$color-surface-1;
+$color-neutral-900: colors.$color-surface-2;
+$color-primary-500: colors.$color-primary;
+$color-primary-600: colors.$color-primary;
+
+/* CSS Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: fonts.$font-family;
+  font-size: fonts.$fs-16;
+  line-height: fonts.$line-hight-plus;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  isolation: isolate;
+  height: 100%;
+}

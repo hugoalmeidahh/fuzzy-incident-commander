@@ -1,0 +1,21 @@
+@use "../../../../styles/_global" as *;
+
+.incident-table {
+  &__empty {
+    text-align: center;
+    padding: 3rem;
+    color: $color-content-ghost;
+  }
+
+  &__title {
+    font-weight: $font-weight-semi-bold;
+    color: $color-content-default;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+}
+

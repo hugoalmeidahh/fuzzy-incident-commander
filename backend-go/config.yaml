@@ -1,0 +1,23 @@
+# Incident Commander - Configuration File
+
+server:
+  port: 8080
+  host: "0.0.0.0"
+  environment: "development"
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgres"
+  name: "incident_commander"
+  sslmode: "disable"
+
+jwt:
+  secret: "my-super-secret-jwt-key-change-in-production-min-32-chars"
+  aes_key: "12345678901234567890123456789012"
+
+basic_auth:
+  user: "admin"
+  password: "admin123"
+

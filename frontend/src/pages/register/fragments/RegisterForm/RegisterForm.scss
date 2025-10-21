@@ -1,0 +1,19 @@
+@use "../../../../styles/_global" as *;
+
+.register-form {
+  &__field {
+    margin-bottom: 1.5rem;
+
+    bds-input,
+    bds-input-password {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+

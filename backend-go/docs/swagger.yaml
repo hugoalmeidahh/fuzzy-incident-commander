@@ -1,0 +1,1191 @@
+basePath: /api/v1
+definitions:
+  dtos.AccountOutput:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      name:
+        type: string
+      owner_id:
+        type: integer
+      slug:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dtos.AuthOutput:
+    properties:
+      expires_in:
+        type: integer
+      token:
+        type: string
+      type:
+        type: string
+    type: object
+  dtos.CommentOutput:
+    properties:
+      content:
+        example: Este é um comentário sobre o incidente
+        type: string
+      created_at:
+        example: "2025-10-20T01:20:35.129918Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      incident_id:
+        example: 1
+        type: integer
+      updated_at:
+        example: "2025-10-20T01:30:16.671851Z"
+        type: string
+      user_id:
+        example: 2
+        type: integer
+    type: object
+  dtos.CommentWithUserOutput:
+    properties:
+      content:
+        example: Este é um comentário sobre o incidente
+        type: string
+      created_at:
+        example: "2025-10-20T01:20:35.129918Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      incident_id:
+        example: 1
+        type: integer
+      updated_at:
+        example: "2025-10-20T01:30:16.671851Z"
+        type: string
+      user_email:
+        example: joao@example.com
+        type: string
+      user_id:
+        example: 2
+        type: integer
+      user_name:
+        example: João
+        type: string
+    type: object
+  dtos.CreateAccountInput:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 100
+        type: string
+    required:
+    - name
+    type: object
+  dtos.CreateCommentInput:
+    properties:
+      content:
+        example: Este é um comentário sobre o incidente
+        maxLength: 5000
+        minLength: 1
+        type: string
+    required:
+    - content
+    type: object
+  dtos.CreateIncidentInput:
+    properties:
+      assigned_to:
+        type: integer
+      description:
+        maxLength: 5000
+        type: string
+      priority:
+        type: string
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    required:
+    - title
+    type: object
+  dtos.CreateUserInput:
+    properties:
+      email:
+        type: string
+      name:
+        maxLength: 100
+        type: string
+      password:
+        minLength: 8
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  dtos.IncidentOutput:
+    properties:
+      account_id:
+        type: integer
+      assigned_to:
+        type: integer
+      closed_at:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      priority:
+        type: string
+      resolved_at:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dtos.IncidentWithUsersOutput:
+    properties:
+      account_id:
+        type: integer
+      assigned_to:
+        type: integer
+      assigned_to_name:
+        type: string
+      closed_at:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      created_by_name:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      priority:
+        type: string
+      resolved_at:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dtos.LoginInput:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  dtos.PaginatedAccountsOutput:
+    properties:
+      accounts:
+        items:
+          $ref: '#/definitions/dtos.AccountOutput'
+        type: array
+      page:
+        type: integer
+      per_page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  dtos.PaginatedCommentsOutput:
+    properties:
+      comments:
+        items:
+          $ref: '#/definitions/dtos.CommentWithUserOutput'
+        type: array
+      page:
+        example: 1
+        type: integer
+      per_page:
+        example: 10
+        type: integer
+      total:
+        example: 10
+        type: integer
+      total_pages:
+        example: 1
+        type: integer
+    type: object
+  dtos.PaginatedIncidentsOutput:
+    properties:
+      incidents:
+        items:
+          $ref: '#/definitions/dtos.IncidentWithUsersOutput'
+        type: array
+      page:
+        type: integer
+      per_page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  dtos.PaginatedUsersOutput:
+    properties:
+      page:
+        type: integer
+      per_page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+      users:
+        items:
+          $ref: '#/definitions/dtos.UserOutput'
+        type: array
+    type: object
+  dtos.RegisterInput:
+    properties:
+      email:
+        type: string
+      name:
+        maxLength: 100
+        minLength: 3
+        type: string
+      password:
+        maxLength: 100
+        minLength: 8
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  dtos.UpdateAccountInput:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      is_active:
+        type: boolean
+      name:
+        maxLength: 100
+        type: string
+    type: object
+  dtos.UpdateCommentInput:
+    properties:
+      content:
+        example: Comentário atualizado
+        maxLength: 5000
+        minLength: 1
+        type: string
+    required:
+    - content
+    type: object
+  dtos.UpdateIncidentInput:
+    properties:
+      assigned_to:
+        type: integer
+      description:
+        maxLength: 5000
+        type: string
+      priority:
+        enum:
+        - low
+        - medium
+        - high
+        - critical
+        type: string
+      status:
+        enum:
+        - open
+        - in_progress
+        - resolved
+        - closed
+        type: string
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    type: object
+  dtos.UpdateUserInput:
+    properties:
+      is_active:
+        type: boolean
+      name:
+        maxLength: 100
+        type: string
+    type: object
+  dtos.UserOutput:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      last_login_at:
+        type: string
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  errors.ErrorResponse:
+    description: Resposta padrão de erro da API
+    properties:
+      error:
+        example: validation_error
+        type: string
+      message:
+        example: dados inválidos
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@incidentcommander.com
+    name: API Support
+  description: API para gestão de incidentes e comentários
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Incident Commander API
+  version: "1.0"
+paths:
+  /accounts:
+    get:
+      consumes:
+      - application/json
+      description: Lista todas as contas do usuário autenticado
+      parameters:
+      - default: 1
+        description: Número da página
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Itens por página
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.PaginatedAccountsOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista contas do usuário
+      tags:
+      - accounts
+    post:
+      consumes:
+      - application/json
+      description: Cria uma nova conta para o usuário autenticado
+      parameters:
+      - description: Dados da nova conta
+        in: body
+        name: account
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.CreateAccountInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dtos.AccountOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cria uma nova conta
+      tags:
+      - accounts
+  /accounts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove uma conta do sistema
+      parameters:
+      - description: ID da conta
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove uma conta
+      tags:
+      - accounts
+    get:
+      consumes:
+      - application/json
+      description: Retorna os detalhes de uma conta específica
+      parameters:
+      - description: ID da conta
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.AccountOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obtém uma conta por ID
+      tags:
+      - accounts
+    put:
+      consumes:
+      - application/json
+      description: Atualiza os dados de uma conta existente
+      parameters:
+      - description: ID da conta
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: account
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.UpdateAccountInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.AccountOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualiza uma conta
+      tags:
+      - accounts
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Autentica um usuário e retorna um token JWT
+      parameters:
+      - description: Credenciais de login
+        in: body
+        name: credentials
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.LoginInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.AuthOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      summary: Autentica um usuário
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Registra um novo usuário e retorna um token JWT
+      parameters:
+      - description: Dados do novo usuário
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.RegisterInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dtos.AuthOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      summary: Registra um novo usuário
+      tags:
+      - auth
+  /incidents:
+    get:
+      consumes:
+      - application/json
+      description: Lista todos os incidentes de uma conta com filtros e paginação
+      parameters:
+      - default: 1
+        description: Número da página
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Itens por página
+        in: query
+        name: per_page
+        type: integer
+      - description: Filtrar por status (open, in_progress, resolved, closed)
+        in: query
+        name: status
+        type: string
+      - description: Filtrar por prioridade (low, medium, high, critical)
+        in: query
+        name: priority
+        type: string
+      - description: Buscar por título ou descrição
+        in: query
+        name: search
+        type: string
+      - description: Data inicial de criação (RFC3339)
+        in: query
+        name: start_date
+        type: string
+      - description: Data final de criação (RFC3339)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.PaginatedIncidentsOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista incidentes da conta
+      tags:
+      - incidents
+    post:
+      consumes:
+      - application/json
+      description: Cria um novo incidente para a conta do usuário autenticado
+      parameters:
+      - description: Dados do incidente
+        in: body
+        name: incident
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.CreateIncidentInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dtos.IncidentOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cria um novo incidente
+      tags:
+      - incidents
+  /incidents/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove um incidente do sistema
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove um incidente
+      tags:
+      - incidents
+    get:
+      consumes:
+      - application/json
+      description: Retorna os detalhes de um incidente específico
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.IncidentWithUsersOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obtém um incidente por ID
+      tags:
+      - incidents
+    put:
+      consumes:
+      - application/json
+      description: Atualiza os dados de um incidente existente
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: incident
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.UpdateIncidentInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.IncidentOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualiza um incidente
+      tags:
+      - incidents
+  /incidents/{incidentId}/comments:
+    get:
+      description: Retorna uma lista paginada de comentários associados a um incidente
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: incidentId
+        required: true
+        type: integer
+      - default: 1
+        description: Número da página
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Itens por página
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.PaginatedCommentsOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista todos os comentários de um incidente
+      tags:
+      - comments
+    post:
+      consumes:
+      - application/json
+      description: Cria um novo comentário associado a um incidente
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: incidentId
+        required: true
+        type: integer
+      - description: Dados do comentário
+        in: body
+        name: comment
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.CreateCommentInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dtos.CommentOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cria um novo comentário em um incidente
+      tags:
+      - comments
+  /incidents/{incidentId}/comments/{id}:
+    delete:
+      description: Remove um comentário existente (soft delete)
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: incidentId
+        required: true
+        type: integer
+      - description: ID do comentário
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove um comentário
+      tags:
+      - comments
+    get:
+      description: Retorna os detalhes de um comentário específico
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: incidentId
+        required: true
+        type: integer
+      - description: ID do comentário
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.CommentWithUserOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obtém um comentário específico
+      tags:
+      - comments
+    patch:
+      consumes:
+      - application/json
+      description: Atualiza o conteúdo de um comentário existente
+      parameters:
+      - description: ID do incidente
+        in: path
+        name: incidentId
+        required: true
+        type: integer
+      - description: ID do comentário
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados atualizados do comentário
+        in: body
+        name: comment
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.UpdateCommentInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.CommentOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualiza um comentário existente
+      tags:
+      - comments
+  /users:
+    get:
+      consumes:
+      - application/json
+      description: Lista todos os usuários com paginação
+      parameters:
+      - default: 1
+        description: Número da página
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Itens por página
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.PaginatedUsersOutput'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista todos os usuários
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Cria um novo usuário e automaticamente cria uma conta
+      parameters:
+      - description: Dados do novo usuário
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.CreateUserInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dtos.UserOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cria um novo usuário
+      tags:
+      - users
+  /users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove um usuário do sistema
+      parameters:
+      - description: ID do usuário
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove um usuário
+      tags:
+      - users
+    get:
+      consumes:
+      - application/json
+      description: Retorna os detalhes de um usuário específico
+      parameters:
+      - description: ID do usuário
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.UserOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obtém um usuário por ID
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Atualiza os dados de um usuário existente
+      parameters:
+      - description: ID do usuário
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.UpdateUserInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.UserOutput'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errors.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualiza um usuário
+      tags:
+      - users
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

@@ -1,0 +1,69 @@
+@use "../../../../styles/_global" as *;
+
+.add-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__form {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  &__field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__textarea {
+    width: 100%;
+    padding: 1rem;
+    background-color: $color-surface-2;
+    border: 1px solid $color-border-2;
+    border-radius: 8px;
+    color: $color-content-default;
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+      color: $color-content-ghost;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &--error {
+      border-color: $color-error;
+
+      &:focus {
+        border-color: $color-error;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+    }
+  }
+
+  &__error {
+    color: $color-error;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 0.125rem;
+  }
+}
+

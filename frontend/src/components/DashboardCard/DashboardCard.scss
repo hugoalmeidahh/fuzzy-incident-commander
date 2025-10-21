@@ -1,0 +1,64 @@
+@use "../../styles/_global" as *;
+
+.dashboard-card {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: $color-border-2;
+  }
+
+  &--open::before {
+    background-color: $color-system;
+  }
+
+  &--resolved::before {
+    background-color: $color-success;
+  }
+
+  &--time::before {
+    background-color: $color-warning;
+  }
+
+  &--sla::before {
+    background-color: $color-primary;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: $color-surface-2;
+    margin-bottom: 1rem;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__title {
+    color: $color-content-ghost;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__value {
+    color: $color-content-default;
+  }
+
+  &__subtitle {
+    color: $color-content-ghost;
+  }
+}
+

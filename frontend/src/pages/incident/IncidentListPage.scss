@@ -1,0 +1,34 @@
+@use "../../styles/_global" as *;
+
+.incident-list-page {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    > .incident-list-page__header-actions {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+}
+

@@ -1,0 +1,94 @@
+@use "../../styles/_global" as *;
+
+.custom-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: $color-content-default;
+  }
+
+  &__required {
+    color: $color-error;
+    margin-left: 0.125rem;
+  }
+
+  &__wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  &__native {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    background-color: $color-surface-1;
+    border: 1px solid $color-border-2;
+    border-radius: 4px;
+    color: $color-content-default;
+    font-size: 0.875rem;
+    font-family: inherit;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    &:hover:not(:disabled) {
+      border-color: $color-primary;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background-color: $color-surface-2;
+    }
+
+    &--error {
+      border-color: $color-error;
+
+      &:hover:not(:disabled) {
+        border-color: $color-error;
+      }
+
+      &:focus {
+        border-color: $color-error;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+    }
+
+    option {
+      background-color: $color-surface-1;
+      color: $color-content-default;
+      padding: 0.5rem;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: $color-content-ghost;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__error {
+    color: $color-error;
+  }
+}
+
